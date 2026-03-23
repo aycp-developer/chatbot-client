@@ -8,6 +8,10 @@ import { sendMessage } from '../services/api';
 import type { Message } from '../types';
 import '../styles/ChatContainer.scss';
 
+/**
+ * Contenedor principal del chat.
+ * Gestiona el estado de mensajes, sesiones y comunicación con la API.
+ */
 const ChatContainer = () => {
 	const {
 		sessions,

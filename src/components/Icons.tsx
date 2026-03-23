@@ -1,3 +1,6 @@
+/**
+ * Icono de casa/inicio.
+ */
 export function HomeIcon() {
 	return (
 		<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -7,6 +10,9 @@ export function HomeIcon() {
 	);
 }
 
+/**
+ * Icono de añadir/nuevo elemento.
+ */
 export function PlusIcon() {
 	return (
 		<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -16,6 +22,9 @@ export function PlusIcon() {
 	);
 }
 
+/**
+ * Icono de ajustes/configuración.
+ */
 export function SettingsIcon() {
 	return (
 		<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -25,6 +34,9 @@ export function SettingsIcon() {
 	);
 }
 
+/**
+ * Icono de menúhamburguesa.
+ */
 export function MenuIcon() {
 	return (
 		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -35,6 +47,9 @@ export function MenuIcon() {
 	);
 }
 
+/**
+ * Icono de cerrar (X).
+ */
 export function XIcon() {
 	return (
 		<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -44,6 +59,9 @@ export function XIcon() {
 	);
 }
 
+/**
+ * Icono de carpeta.
+ */
 export function FolderIcon() {
 	return (
 		<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -52,6 +70,9 @@ export function FolderIcon() {
 	);
 }
 
+/**
+ * Icono de papelera/eliminar.
+ */
 export function TrashIcon() {
 	return (
 		<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -64,6 +85,9 @@ export function TrashIcon() {
 	);
 }
 
+/**
+ * Icono de enviar.
+ */
 export function SendIcon() {
 	return (
 		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -73,6 +97,9 @@ export function SendIcon() {
 	);
 }
 
+/**
+ * Icono de carga/cargando.
+ */
 export function LoadingIcon() {
 	return (
 		<svg className="loading-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -88,6 +115,9 @@ export function LoadingIcon() {
 	);
 }
 
+/**
+ * Icono de bot (versiones pequeña y grande).
+ */
 export function BotIcon() {
 	return (
 		<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -101,6 +131,9 @@ export function BotIcon() {
 	);
 }
 
+/**
+ * Icono de usuario.
+ */
 export function UserIcon() {
 	return (
 		<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -110,6 +143,9 @@ export function UserIcon() {
 	);
 }
 
+/**
+ * Icono de bot grande para estados vacíos.
+ */
 export function BotIconLarge() {
 	return (
 		<svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">

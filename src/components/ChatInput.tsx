@@ -3,11 +3,20 @@ import type { KeyboardEvent, ChangeEvent } from 'react';
 import { SendIcon } from './Icons';
 import '../styles/ChatInput.scss';
 
+/**
+ * Propiedades del componente ChatInput.
+ */
 interface ChatInputProps {
+	/** Callback ejecutado cuando se envía un mensaje */
 	onSend: (message: string) => void;
+	/** Indica si actualmente se está procesando una solicitud */
 	isLoading: boolean;
 }
 
+/**
+ * Componente de entrada de texto para el chat.
+ * Permite al usuario escribir y enviar mensajes.
+ */
 const ChatInput = ({ onSend, isLoading }: ChatInputProps) => {
 	const [message, setMessage] = useState('');
 

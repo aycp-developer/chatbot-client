@@ -3,11 +3,23 @@ import type { ChatSession, Message } from '../types';
 
 const STORAGE_KEY = 'chatbot-sessions';
 
+/**
+ * Genera un identificador único basado en timestamp y número aleatorio.
+ * @returns Cadena única de identificación
+ */
 const generateId = (): string => {
 	return Date.now().toString(36) + Math.random().toString(36).substr(2);
 };
 
+/**
+ * Hook personalizado para gestionar el historial de chats.
+ * Maneja sesiones, mensajes y almacenamiento en localStorage.
+ */
 const useChatHistory = () => {
+	/**
+	 * Crea una nueva sesión de chat con valores iniciales.
+	 * @returns Objeto ChatSession con datos por defecto
+	 */
 	const createInitialSession = (): ChatSession => ({
 		id: generateId(),
 		title: 'Nuevo Chat',
@@ -16,6 +28,10 @@ const useChatHistory = () => {
 		updatedAt: Date.now(),
 	});
 
+	/**
+	 * Recupera las sesiones almacenadas en localStorage.
+	 * @returns Objeto con sesiones y el ID de la sesión inicial
+	 */
 	const getStoredSessions = (): { sessions: ChatSession[]; initialSessionId: string | null } => {
 		try {
 			const stored = localStorage.getItem(STORAGE_KEY);
@@ -52,6 +68,10 @@ const useChatHistory = () => {
 		}
 	}, [sessions]);
 
+	/**
+	 * Crea una nueva sesión de chat y la establece como actual.
+	 * Elimina la sesión actual si no tiene mensajes.
+	 */
 	const createNewSession = useCallback(() => {
 		const newSession = createInitialSession();
 		setSessions(prev => {
@@ -66,10 +86,19 @@ const useChatHistory = () => {
 		setCurrentSessionId(newSession.id);
 	}, []);
 
+	/**
+	 * Cambia la sesión actual por la especificada.
+	 * @param sessionId - ID de la sesión a seleccionar
+	 */
 	const selectSession = useCallback((sessionId: string) => {
 		setCurrentSessionId(sessionId);
 	}, []);
 
+	/**
+	 * Añade un mensaje a la sesión actual y actualiza el título si es la primera mensaje.
+	 * @param message - Mensaje a añadir (user o assistant)
+	 * @returns Array de mensajes actualizado
+	 */
 	const addMessageToCurrentSession = useCallback((message: Message): Message[] => {
 		let updatedMessages: Message[] = [];
 		setSessions(prev => prev.map(session => {
@@ -83,6 +112,9 @@ const useChatHistory = () => {
 		return updatedMessages;
 	}, [currentSessionId]);
 
+	/**
+	 * Limpia los mensajes de la sesión actual y restaura el título por defecto.
+	 */
 	const clearCurrentSession = useCallback(() => {
 		setSessions(prev => prev.map(session =>
 			session.id == currentSessionId
@@ -91,6 +123,10 @@ const useChatHistory = () => {
 		));
 	}, [currentSessionId]);
 
+	/**
+	 * Elimina una sesión por su ID. Si es la sesión actual, cambia a otra o crea una nueva.
+	 * @param sessionId - ID de la sesión a eliminar
+	 */
 	const deleteSession = useCallback((sessionId: string) => {
 		setSessions(prev => {
 			const filtered = prev.filter(s => s.id != sessionId);

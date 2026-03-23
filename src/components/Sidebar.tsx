@@ -2,16 +2,30 @@ import { PlusIcon, FolderIcon, TrashIcon, XIcon } from './Icons';
 import type { ChatSession } from '../types';
 import '../styles/Sidebar.scss';
 
+/**
+ * Propiedades del componente Sidebar.
+ */
 interface SidebarProps {
+	/** Lista de sesiones de chat disponibles */
 	sessions: ChatSession[];
+	/** ID de la sesión actualmente seleccionada */
 	currentSessionId: string | null;
+	/** Callback para seleccionar una sesión */
 	onSelectSession: (id: string) => void;
+	/** Callback para crear una nueva sesión */
 	onNewChat: () => void;
+	/** Callback para eliminar una sesión */
 	onDeleteSession: (id: string) => void;
+	/** Callback para abrir configuración (opcional) */
 	onSettings?: () => void;
+	/** Callback para cerrar la barra lateral (opcional) */
 	onClose?: () => void;
 }
 
+/**
+ * Barra lateral de navegación del chatbot.
+ * Muestra el listado de chats y permite gestionarlos.
+ */
 const Sidebar = ({
 	sessions,
 	currentSessionId,
