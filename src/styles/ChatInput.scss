@@ -1,0 +1,87 @@
+@use 'variables' as *;
+
+.chat-input {
+	padding: $spacing-md;
+	background-color: $color-bg-secondary;
+	border-top: 1px solid $color-border;
+	flex-shrink: 0;
+
+	@include respond-to('md') {
+		padding: $spacing-lg;
+	}
+
+	&__container {
+		max-width: 48rem;
+		margin: 0 auto;
+		display: flex;
+		gap: $spacing-sm;
+		align-items: flex-end;
+	}
+
+	&__wrapper {
+		flex: 1;
+		position: relative;
+		display: flex;
+		align-items: flex-end;
+		background-color: $color-bg-input;
+		border-radius: $radius-lg;
+		border: 1px solid $color-border;
+		transition: border-color $transition-fast;
+
+		&:focus-within {
+			border-color: $color-accent;
+		}
+	}
+
+	&__field {
+		flex: 1;
+		padding: $spacing-sm $spacing-md;
+		padding-top: calc($spacing-sm + 0.125rem);
+		font-size: $font-size-md;
+		line-height: 1.5;
+		max-height: 10rem;
+		min-height: 3.5rem;
+		resize: none;
+		overflow-y: auto;
+		@include scrollbar;
+
+		&::placeholder {
+			color: $color-text-muted;
+		}
+	}
+
+	&__btn {
+		width: 3.5rem;
+		height: 3.5rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: $color-text-secondary;
+		transition: color $transition-fast, background-color $transition-fast;
+		border-radius: $radius-md;
+		margin: $spacing-xs;
+		flex-shrink: 0;
+
+		&:hover:not(:disabled) {
+			color: $color-text-primary;
+			background-color: $color-bg-tertiary;
+		}
+
+		&:disabled {
+			opacity: 0.5;
+			cursor: not-allowed;
+		}
+
+		svg {
+			flex-shrink: 0;
+		}
+	}
+
+	&__btn-send {
+		color: $color-accent;
+
+		&:hover:not(:disabled) {
+			color: $color-accent-hover;
+		}
+	}
+}

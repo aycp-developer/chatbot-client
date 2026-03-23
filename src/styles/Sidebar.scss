@@ -1,0 +1,171 @@
+@use 'variables' as *;
+
+.sidebar {
+	width: 100%;
+	height: 100%;
+	background-color: $color-bg-secondary;
+	display: flex;
+	flex-direction: column;
+	border-right: 1px solid $color-border;
+	overflow: hidden;
+
+	&__header {
+		padding: $spacing-md;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: $spacing-sm;
+		border-bottom: 1px solid $color-border;
+		min-height: 3.5rem;
+	}
+
+	&__header-left {
+		display: flex;
+		align-items: center;
+		gap: $spacing-sm;
+	}
+
+	&__logo {
+		width: 1.75rem;
+		height: 1.75rem;
+		color: $color-accent;
+		flex-shrink: 0;
+	}
+
+	&__title {
+		font-size: $font-size-lg;
+		font-weight: 600;
+		color: $color-accent;
+	}
+
+	&__close {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: $spacing-xs;
+		color: $color-text-secondary;
+		background: none;
+		border: none;
+		cursor: pointer;
+		border-radius: $radius-sm;
+		transition: background-color $transition-fast, color $transition-fast;
+
+		&:hover {
+			background-color: $color-bg-tertiary;
+			color: $color-text-primary;
+		}
+	}
+
+	&__content {
+		flex: 1;
+		overflow-y: auto;
+		@include scrollbar;
+	}
+
+	&__nav-item {
+		background-color: rgb(7, 6, 6, 0.5);
+		display: flex;
+		align-items: center;
+		gap: $spacing-sm;
+		padding: $spacing-sm $spacing-md;
+		color: $color-text-secondary;
+		font-size: $font-size-sm;
+		transition: background-color $transition-fast, color $transition-fast;
+		cursor: pointer;
+		border: none;
+		width: 100%;
+		text-align: left;
+
+		&:hover {
+			background-color: $color-bg-tertiary;
+			color: $color-text-primary;
+		}
+
+		svg {
+			flex-shrink: 0;
+		}
+	}
+
+	&__nav-item--active {
+		background-color: $color-accent-soft;
+		color: $color-accent;
+
+		&:hover {
+			background-color: $color-accent-soft;
+			color: $color-accent;
+		}
+	}
+
+	&__section-title {
+		padding: $spacing-md;
+		font-size: $font-size-xs;
+		color: $color-text-muted;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+	}
+
+	&__chat-item {
+		display: flex;
+		align-items: center;
+		gap: $spacing-sm;
+		padding: $spacing-sm $spacing-md;
+		padding-left: $spacing-lg;
+		color: $color-text-secondary;
+		font-size: $font-size-sm;
+		transition: background-color $transition-fast, color $transition-fast;
+		cursor: pointer;
+		border: none;
+		background: none;
+		width: 100%;
+		text-align: left;
+		position: relative;
+
+		&:hover {
+			background-color: $color-bg-tertiary;
+			color: $color-text-primary;
+		}
+
+		svg {
+			flex-shrink: 0;
+		}
+	}
+
+	&__chat-item--active {
+		background-color: $color-accent-soft;
+		color: $color-accent;
+
+		&:hover {
+			background-color: $color-accent-soft;
+			color: $color-accent;
+		}
+	}
+
+	&__chat-delete {
+		position: absolute;
+		right: $spacing-sm;
+		opacity: 0;
+		padding: $spacing-xs;
+		color: $color-text-muted;
+		transition: opacity $transition-fast, color $transition-fast;
+
+		&:hover {
+			color: $color-error;
+		}
+	}
+
+	&__chat-item:hover &__chat-delete {
+		opacity: 1;
+	}
+
+	@include respond-to('lg') {
+		&__chat-item:hover &__chat-delete {
+			opacity: 1;
+		}
+	}
+
+	@include respond-to-max('md') {
+		&__chat-delete {
+			opacity: 1;
+		}
+	}
+}
